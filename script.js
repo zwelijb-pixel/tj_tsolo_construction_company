@@ -1,0 +1,44 @@
+const TRADES=[
+ {n:"Roofing",d:"Roofs that keep the weather out.",s:["Loft ventilation","Gutter installation","Gutter repairs","Roof installation","Roof repair","Roof repair for storm and wind damage","Skylight installation"]},
+ {n:"Painting and decoration",d:"Clean finishes inside and out.",s:["Cabinet painting","Door painting","Drywall repair","Exterior painting","Interior painting","Water-damage repair","Wood staining"]},
+ {n:"Welding",d:"Custom metalwork and repairs.",s:["Cutting","Fences","Gates","General repairs and modifications","Handrails","Racks","Railings","Window well covers"]},
+ {n:"Plumbing",d:"Leaks, drains, taps and hot water.",s:["Drain cleaning","Tap installation","Tap repair","Waste disposal installation","Waste disposal repair","Outdoor plumbing system repair","Plumbing leak detection","Plumbing pipe repair","Sewer repair","Shower installation","Shower repair","Toilet installation","Toilet repair","Water heater installation","Water heater repair"]},
+ {n:"Construction",d:"Building, fitting and remodelling.",s:["Drywall installation","Fan installation","Fan repair","Furniture assembly","Gutter cleaning","Floor fitting","Interior decorating","Plumbing fixture installation","Remodelling","Flooring repair","Water fixture repair","TV mounting","Tile work replacement"]},
+ {n:"Electrical",d:"Safe wiring, lighting and power.",s:["Electrical socket and switch installation","Electrical socket and switch relocation","Electrical socket and switch repair","Electrical panel repair","Electrical panel replacement or upgrading","Electrical power restoration","Ground wire installation","Light fixture installation","Light fixture repair","Outdoor lighting installation","Security system installation"]},
+ {n:"Appliance repair",d:"Get your kitchen working again.",s:["Microwave repair","Oven repair","Stove and oventop repair","Stove, oventop and oven repair"]},
+ {n:"Electricity projects",d:"Large-scale and public lighting work.",s:["Project management","Repairing, installation and maintenance of day and night switches, security lights and sensors","Servicing street lights, perimeter lights and high mast lights"]}
+];
+const tabs=document.getElementById('tabs'),panel=document.getElementById('panel'),sel=document.getElementById('svcSelect');
+function show(i){
+  const t=TRADES[i];
+  tabs.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
+  panel.innerHTML='<h3>'+t.n+'</h3><p class="sub">'+t.d+'</p><ul>'+t.s.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="cta"><a class="btn solid" href="#contact" data-pick="'+i+'">Quote for '+t.n.toLowerCase()+'</a></div>';
+}
+TRADES.forEach((t,i)=>{
+  const li=document.createElement('li');
+  li.innerHTML='<button role="tab" aria-selected="false">'+t.n+'<small>'+t.s.length+'</small></button>';
+  li.firstChild.onclick=()=>show(i);
+  li.firstChild.onkeydown=e=>{
+    let k=e.key==='ArrowDown'||e.key==='ArrowRight'?1:e.key==='ArrowUp'||e.key==='ArrowLeft'?-1:0;
+    if(k){e.preventDefault();const n=(i+k+TRADES.length)%TRADES.length;show(n);tabs.querySelectorAll('button')[n].focus()}
+  };
+  tabs.appendChild(li);
+  sel.add(new Option(t.n,t.n));
+});
+sel.add(new Option("Other / not sure","Other"));
+panel.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(a)sel.selectedIndex=+a.dataset.pick});
+const requestedTrade = new URLSearchParams(location.search).get('trade');
+const requestedTradeIndex = TRADES.findIndex(t => t.n.toLowerCase() === requestedTrade?.toLowerCase());
+show(requestedTradeIndex >= 0 ? requestedTradeIndex : 0);
+
+const menu=document.querySelector('.menu'),nav=document.getElementById('nav');
+menu.onclick=()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)};
+nav.onclick=e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}};
+
+document.getElementById('quote').onsubmit=e=>{
+  e.preventDefault();
+  const f=new FormData(e.target);
+  const body='Name: '+f.get('name')+'\nPhone: '+f.get('phone')+'\nService: '+f.get('service')+'\n\n'+f.get('details');
+  location.href='mailto:info@tjtsolotrading.co.za?subject='+encodeURIComponent('Quote request: '+f.get('service'))+'&body='+encodeURIComponent(body);
+};
+document.getElementById('yr').textContent=new Date().getFullYear();
