@@ -1,0 +1,23 @@
+{
+  "name": "tj-tsolo-construction-company",
+  "version": "1.0.0",
+  "description": "TJ TSOLO TRADING (PTY) LTD - Construction, Roofing, Plumbing, Electrical Services Website",
+  "main": "script.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/zwelijb-pixel/tj_tsolo_construction_company.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/zwelijb-pixel/tj_tsolo_construction_company/issues"
+  },
+  "homepage": "https://github.com/zwelijb-pixel/tj_tsolo_construction_company#readme",
+  "dependencies": {
+    "@vercel/analytics": "^2.0.1"
+  }
+}
