@@ -12,7 +12,7 @@ const tabs=document.getElementById('tabs'),panel=document.getElementById('panel'
 function show(i){
   const t=TRADES[i];
   tabs.querySelectorAll('button').forEach((b,j)=>{b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
-  panel.innerHTML='<h3>'+t.n+'</h3><p class="sub">'+t.d+'</p><ul>'+t.s.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="cta"><a class="btn solid" href="#contact" data-pick="'+i+'">Quote for '+t.n.toLowerCase()+'</a></div>';
+  panel.innerHTML='<h3>'+t.n+'</h3><p class="sub">'+t.d+'</p><ul>'+t.s.map(x=>'<li>'+x+'</li>').join('')+'</ul><div class="cta"><a class="btn solid" href="contact.html" data-pick="'+i+'">Quote for '+t.n.toLowerCase()+'</a></div>';
 }
 TRADES.forEach((t,i)=>{
   const li=document.createElement('li');
@@ -23,10 +23,10 @@ TRADES.forEach((t,i)=>{
     if(k){e.preventDefault();const n=(i+k+TRADES.length)%TRADES.length;show(n);tabs.querySelectorAll('button')[n].focus()}
   };
   tabs.appendChild(li);
-  sel.add(new Option(t.n,t.n));
+  if(sel) sel.add(new Option(t.n,t.n));
 });
-sel.add(new Option("Other / not sure","Other"));
-panel.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(a)sel.selectedIndex=+a.dataset.pick});
+if(sel) sel.add(new Option("Other / not sure","Other"));
+panel.addEventListener('click',e=>{const a=e.target.closest('[data-pick]');if(a&&sel)sel.selectedIndex=+a.dataset.pick});
 const requestedTrade = new URLSearchParams(location.search).get('trade');
 const requestedTradeIndex = TRADES.findIndex(t => t.n.toLowerCase() === requestedTrade?.toLowerCase());
 show(requestedTradeIndex >= 0 ? requestedTradeIndex : 0);
@@ -35,10 +35,12 @@ const menu=document.querySelector('.menu'),nav=document.getElementById('nav');
 menu.onclick=()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)};
 nav.onclick=e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}};
 
-document.getElementById('quote').onsubmit=e=>{
+const quoteForm=document.getElementById('quote');
+if(quoteForm) quoteForm.onsubmit=e=>{
   e.preventDefault();
   const f=new FormData(e.target);
   const body='Name: '+f.get('name')+'\nPhone: '+f.get('phone')+'\nService: '+f.get('service')+'\n\n'+f.get('details');
-  location.href='mailto:info@tjtsolotrading.co.za?subject='+encodeURIComponent('Quote request: '+f.get('service'))+'&body='+encodeURIComponent(body);
+  const params=new URLSearchParams({view:'cm',fs:'1',to:'tjtsolotrading@gmail.com',su:'Quote request: '+f.get('service'),body});
+  location.href='https://mail.google.com/mail/?'+params.toString();
 };
 document.getElementById('yr').textContent=new Date().getFullYear();

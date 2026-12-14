@@ -23,10 +23,11 @@
         <button class="menu" aria-expanded="false" aria-controls="nav">Menu</button>
         <nav id="nav" aria-label="Main">
           <ul>
-            <li><a href="index.html#top">Home</a></li>
+            <li><a href="index.html#top" aria-current="page">Home</a></li>
             <li><a href="services.html">Services</a></li>
-            <li><a href="#about">Why us</a></li>
-            <li><a href="#contact">Contact</a></li>
+            <li><a href="index.html?trade=Electricity%20projects#services">Projects</a></li>
+            <li><a href="why-us.html">Why us</a></li>
+            <li><a href="contact.html">Contact</a></li>
           </ul>
         </nav>
       </div>
@@ -36,13 +37,15 @@
 
           <span>Trading hours <strong>8:00–17:00 Mon to Fri</strong></span>
         </div>
-        <div class="header-info-item">
+        <div class="header-info-item header-contact">
           <img src="assets/icons/contact.png" alt="" aria-hidden="true" class="header-icon">
-          <span>Contact <strong><a href="tel:0769762178">076 976 2178</a></strong></span>
+          <a class="header-contact-toggle" href="https://wa.me/27769762178?text=Hi%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20a%20job." target="_blank" rel="noopener">
+            <span>Contact <strong>+27 76 976 2178</strong></span>
+          </a>
         </div>
         <div class="header-info-item">
           <img src="assets/icons/email.png" alt="" aria-hidden="true" class="header-icon">
-          <span>Email <strong><a href="mailto:tjtsolotrading@gmail.com">tjtsolotrading@gmail.com</a></strong></span>
+          <span>Email <strong><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tjtsolotrading%40gmail.com">tjtsolotrading@gmail.com</a></strong></span>
         </div>
       </div>
     </div>
@@ -50,13 +53,19 @@
 
   <main id="top">
     <div class="hero">
+      <div class="hero-slideshow" aria-hidden="true">
+        <img src="assets/images/14b77c18-19f9-4f48-961c-68ad52ba126a.webp" alt="">
+        <img src="assets/images/66dcfdb2-ab5d-4f42-a8ad-474f96e11fbd.webp" alt="">
+        <img src="assets/images/b52b5031-b86d-4c67-8732-a6cafe185b08.webp" alt="">
+        <img src="assets/images/c33a9b76-0b51-4a5c-a657-582c9821db67.webp" alt="">
+      </div>
+      <div class="hero-shade" aria-hidden="true"></div>
       <div class="wrap">
         <h1>Built right. Fixed fast. Wired safe.</h1>
         <p>TJ TSOLO TRADING (PTY) LTD handles roofing, painting, welding, plumbing, building work, electrical work and
           appliance repair for homes and businesses.</p>
         <div class="btns">
-          <a class="btn solid" href="#contact">Get a free quote</a>
-          <a class="btn line" href="services.html">See our services</a>
+          <a class="btn solid" href="contact.html">Get a free quote</a>
         </div>
         <ul class="facts">
           <li>Eight trades under one company</li>
@@ -85,6 +94,7 @@
           <h2>One team for the whole job</h2>
           <p class="lead">A leaking roof, a blown electrical panel and a cracked wall rarely come alone. With roofers,
             plumbers, electricians, welders and painters in one company, you deal with one contact and one quote.</p>
+          <a class="btn solid" href="why-us.html">See more</a>
         </div>
         <ul class="points">
           <li><strong>Clear quotes</strong><span>You know what the work includes and what it costs before we
@@ -97,37 +107,16 @@
       </div>
     </section>
 
-    <section class="contact" id="contact">
-      <div class="wrap">
-        <h2>Request a quote</h2>
-        <p class="lead">Tell us what needs doing. We'll get back to you to discuss the job and arrange a site visit.</p>
-        <div class="cols">
-          <ul class="details">
-            <li><b>Phone</b><a href="tel:+27000000000">+27 00 000 0000</a></li>
-            <li><b>Email</b><a href="mailto:info@tjtsolotrading.co.za">info@tjtsolotrading.co.za</a></li>
-            <li><b>Company</b>TJ TSOLO TRADING (PTY) LTD</li>
-          </ul>
-          <form id="quote">
-            <label>Your name<input name="name" required autocomplete="name"></label>
-            <label>Phone number<input name="phone" type="tel" required autocomplete="tel"></label>
-            <label>Service needed<select name="service" id="svcSelect"></select></label>
-            <label>Job details<textarea name="details" placeholder="What needs doing, and where?"></textarea></label>
-            <button class="btn solid" type="submit">Send quote request</button>
-            <p class="note">This opens your email app with the request filled in.</p>
-          </form>
-        </div>
-      </div>
-    </section>
   </main>
 
-  <footer>
+  <footer class="home-footer">
     <div class="wrap footer-wrap">
       <div class="footer-columns">
         <section class="footer-column">
           <h2>Office Contact</h2>
-          <p><strong>Location:</strong> Office location available on request</p>
-          <p><strong>Phone:</strong> <a href="tel:0769762178">076 976 2178</a></p>
-          <p><strong>Email:</strong> <a href="mailto:tjtsolotrading@gmail.com">tjtsolotrading@gmail.com</a></p>
+          <p class="footer-contact-item"><img src="assets/icons/location.png" alt="" aria-hidden="true"><span><strong>Location:</strong> Office location available on request</span></p>
+          <p class="footer-contact-item"><img src="assets/icons/ph(1).png" alt="" aria-hidden="true"><span><strong>Phone:</strong> <a href="https://wa.me/27769762178?text=Hi%2C%20I%27d%20like%20to%20request%20a%20quote%20for%20a%20job." target="_blank" rel="noopener">+27 76 976 2178</a></span></p>
+          <p class="footer-contact-item"><img src="assets/icons/em(2).png" alt="" aria-hidden="true"><span><strong>Email:</strong> <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=tjtsolotrading%40gmail.com">tjtsolotrading@gmail.com</a></span></p>
         </section>
         <section class="footer-column">
           <h2>Services</h2>
@@ -146,7 +135,7 @@
           <h2>Useful Pages</h2>
           <ul>
             <li><a href="index.html#about">About</a></li>
-            <li><a href="index.html#contact">Contact us</a></li>
+            <li><a href="contact.html">Contact us</a></li>
             <li><a href="index.html?trade=Electricity%20projects#services">Projects</a></li>
           </ul>
         </section>
@@ -158,6 +147,7 @@
     </div>
   </footer>
 
+  <script src="contact-menu.js"></script>
   <script src="script.js"></script>
 </body>
 
