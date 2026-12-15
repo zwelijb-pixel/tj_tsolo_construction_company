@@ -109,9 +109,20 @@
   <script>
     const menu = document.querySelector('.menu');
     const nav = document.getElementById('nav');
-    menu.addEventListener('click', () => {
-      const isOpen = nav.classList.toggle('open');
+    const mobileMenuQuery = window.matchMedia('(max-width: 860px)');
+    const setMenuOpen = isOpen => {
+      nav.classList.toggle('open', isOpen);
       menu.setAttribute('aria-expanded', isOpen);
+      document.body.classList.toggle('menu-open', isOpen && mobileMenuQuery.matches);
+    };
+    menu.addEventListener('click', () => {
+      setMenuOpen(!nav.classList.contains('open'));
+    });
+    nav.addEventListener('click', event => {
+      if (event.target.closest('a')) setMenuOpen(false);
+    });
+    mobileMenuQuery.addEventListener('change', event => {
+      if (!event.matches) setMenuOpen(false);
     });
     document.getElementById('yr').textContent = new Date().getFullYear();
   </script>

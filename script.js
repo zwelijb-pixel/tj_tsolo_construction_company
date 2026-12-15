@@ -32,8 +32,15 @@ const requestedTradeIndex = TRADES.findIndex(t => t.n.toLowerCase() === requeste
 show(requestedTradeIndex >= 0 ? requestedTradeIndex : 0);
 
 const menu=document.querySelector('.menu'),nav=document.getElementById('nav');
-menu.onclick=()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)};
-nav.onclick=e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}};
+const mobileMenuQuery=window.matchMedia('(max-width: 860px)');
+const setMenuOpen=isOpen=>{
+  nav.classList.toggle('open',isOpen);
+  menu.setAttribute('aria-expanded',isOpen);
+  document.body.classList.toggle('menu-open',isOpen&&mobileMenuQuery.matches);
+};
+menu.onclick=()=>setMenuOpen(!nav.classList.contains('open'));
+nav.onclick=e=>{if(e.target.closest('a'))setMenuOpen(false)};
+mobileMenuQuery.addEventListener('change',event=>{if(!event.matches)setMenuOpen(false)});
 
 const quoteForm=document.getElementById('quote');
 if(quoteForm) quoteForm.onsubmit=e=>{
