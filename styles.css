@@ -76,6 +76,7 @@ h3 {
 /* ======= Header ======= */
 header.top {
   position: relative;
+  z-index: 5;
   background: var(--surface);
   color: var(--ink);
   margin-bottom: 0
@@ -293,6 +294,10 @@ nav a[aria-current="page"] {
 
 .menu[aria-expanded="true"] span:nth-child(3) {
   transform: translateY(-6px) rotate(-45deg);
+}
+
+.mobile-nav-contact {
+  display: none;
 }
 
 /* ======= Hero ======= */
@@ -764,11 +769,24 @@ footer .footer-wrap {
 
 @media (max-width:860px) {
   .bar {
-    display: flex;
-    flex-wrap: wrap;
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
     justify-content: space-between;
+    align-items: center;
     gap: 16px;
     min-height: 64px;
+  }
+
+  .bar > .brand {
+    min-width: 0;
+    font-size: clamp(16px, 4.8vw, 24px);
+    line-height: 1.15;
+  }
+
+  .bar > .menu {
+    grid-column: 2;
+    grid-row: 1;
   }
 
   .header-info {
@@ -791,28 +809,63 @@ footer .footer-wrap {
     position: absolute;
     left: 0;
     right: 0;
-    top: 64px;
+    top: 100%;
+    z-index: 20;
     margin-left: 0;
     width: auto;
     min-height: 0;
-    padding: 0;
+    max-height: calc(100dvh - 80px);
+    overflow-y: auto;
+    padding: 12px 20px 16px;
     display: none;
-    border-top: 1px solid #ffffff22
+    flex-direction: column;
+    align-items: stretch;
+    border-top: 1px solid #ffffff22;
+    box-shadow: 0 10px 24px rgb(0 0 0 / 22%);
   }
 
   .bar > nav.open {
-    display: block
+    display: flex
   }
 
   nav ul {
     flex-direction: column;
-    gap: 0;
-    padding: 8px 20px 16px
+    align-items: stretch;
+    gap: 4px;
+    padding: 0;
   }
 
   nav a {
     display: block;
-    padding: 12px 0
+    padding: 10px 0;
+    overflow-wrap: anywhere;
+  }
+
+  .mobile-nav-contact {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid var(--line);
+    line-height: 1.4;
+  }
+
+  .mobile-nav-contact img {
+    width: 28px;
+    height: 28px;
+    object-fit: contain;
+    flex: 0 0 auto;
+  }
+
+  .mobile-nav-contact a {
+    padding: 4px 0;
+    overflow-wrap: normal;
+    white-space: nowrap;
+  }
+
+  .header-info {
+    display: none;
   }
 
   .svc {

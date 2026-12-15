@@ -23,6 +23,13 @@ menu.addEventListener('click', () => {
   menu.setAttribute('aria-expanded', isOpen);
 });
 
+nav.addEventListener('click', event => {
+  if (event.target.closest('a')) {
+    nav.classList.remove('open');
+    menu.setAttribute('aria-expanded', 'false');
+  }
+});
+
 if (!category) {
   location.replace('services.html');
 } else {

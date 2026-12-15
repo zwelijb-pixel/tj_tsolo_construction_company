@@ -33,7 +33,7 @@ show(requestedTradeIndex >= 0 ? requestedTradeIndex : 0);
 
 const menu=document.querySelector('.menu'),nav=document.getElementById('nav');
 menu.onclick=()=>{const o=nav.classList.toggle('open');menu.setAttribute('aria-expanded',o)};
-nav.onclick=e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}};
+nav.onclick=e=>{if(e.target.closest('a')){nav.classList.remove('open');menu.setAttribute('aria-expanded',false)}};
 
 const quoteForm=document.getElementById('quote');
 if(quoteForm) quoteForm.onsubmit=e=>{
