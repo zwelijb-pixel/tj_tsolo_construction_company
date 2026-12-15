@@ -204,6 +204,17 @@ header.top {
   gap: 10px
 }
 
+.brand-copy {
+  display: grid;
+  gap: 4px;
+}
+
+.tagline {
+  color: var(--ink);
+  font: 700 11px/1.2 var(--body);
+  letter-spacing: .08em;
+}
+
 .bar > .brand {
   grid-row: 1;
 }
@@ -296,7 +307,7 @@ nav a[aria-current="page"] {
   transform: translateY(-6px) rotate(-45deg);
 }
 
-.mobile-nav-contact {
+.mobile-nav-info {
   display: none;
 }
 
@@ -784,6 +795,11 @@ footer .footer-wrap {
     line-height: 1.15;
   }
 
+  .tagline {
+    font-size: 9px;
+    letter-spacing: .05em;
+  }
+
   .bar > .menu {
     grid-column: 2;
     grid-row: 1;
@@ -841,27 +857,44 @@ footer .footer-wrap {
     overflow-wrap: anywhere;
   }
 
-  .mobile-nav-contact {
+  .mobile-nav-info {
     display: flex;
-    align-items: center;
-    gap: 10px;
+    flex-direction: column;
+    gap: 12px;
     margin-top: 8px;
     padding-top: 12px;
     border-top: 1px solid var(--line);
     line-height: 1.4;
   }
 
-  .mobile-nav-contact img {
+  .mobile-nav-info-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+
+  .mobile-nav-info-item img {
     width: 28px;
     height: 28px;
     object-fit: contain;
     flex: 0 0 auto;
   }
 
-  .mobile-nav-contact a {
-    padding: 4px 0;
-    overflow-wrap: normal;
-    white-space: nowrap;
+  .mobile-nav-info-item span {
+    display: grid;
+    gap: 2px;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .mobile-nav-info-item strong {
+    font-size: .9rem;
+    font-weight: 600;
+  }
+
+  .mobile-nav-info-item a {
+    padding: 0;
   }
 
   .header-info {
